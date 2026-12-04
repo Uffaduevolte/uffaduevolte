@@ -2,44 +2,42 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#174a32">
   <title>Memory</title>
   <style>
     :root {
       color-scheme: light;
       --green: #174a32;
-      --cream: #fff8df;
       --gold: #f5c64c;
-      --card-ratio: 1 / 1;
+      --board-width: min(100%, 480px, calc((100dvh - 190px) * .75));
     }
 
     * { box-sizing: border-box; }
 
     body {
+      min-width: 280px;
       min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
-      padding: clamp(10px, 2.5vw, 24px);
+      padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
       display: grid;
       place-items: center;
       color: #17251b;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: #d7edce url("../../images/memory/Sfondo.png") center / cover fixed no-repeat;
+      background: #d7edce url("../../images/memory/Sfondo.png") center / contain fixed no-repeat;
+      overflow-x: hidden;
     }
 
     .game {
       width: min(100%, 620px);
-      padding: clamp(12px, 3vw, 24px);
-      border: 4px solid var(--gold);
-      border-radius: 24px;
-      background: rgb(255 248 223 / 94%);
-      box-shadow: 0 16px 48px rgb(16 42 25 / 35%);
+      padding: clamp(6px, 1.5vh, 14px);
       text-align: center;
     }
 
     .instructions {
-      margin: 0 0 12px;
-      font-size: clamp(0.72rem, 2.5vw, 0.9rem);
+      margin: 0 0 clamp(6px, 1.5vh, 12px);
+      font-size: clamp(0.68rem, 2.5vw, 0.9rem);
       line-height: 1.2;
       white-space: nowrap;
     }
@@ -47,18 +45,19 @@
     .board {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(8px, 2.2vw, 15px);
-      width: min(100%, 480px);
+      gap: clamp(5px, 1.5vw, 12px);
+      width: var(--board-width);
       margin: 0 auto;
+      perspective: 1000px;
     }
 
     .card {
       position: relative;
       width: 100%;
-      aspect-ratio: var(--card-ratio);
+      aspect-ratio: 1;
       padding: 0;
       border: 0;
-      border-radius: 10px;
+      border-radius: 9px;
       background: transparent;
       cursor: pointer;
       perspective: 800px;
@@ -83,9 +82,9 @@
       height: 100%;
       display: block;
       object-fit: cover;
-      border: 3px solid white;
+      border: 2px solid white;
       border-radius: inherit;
-      box-shadow: 0 3px 8px rgb(0 0 0 / 25%);
+      box-shadow: 0 3px 8px rgb(0 0 0 / 28%);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
@@ -100,60 +99,102 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 8px 18px;
-      margin-top: 14px;
+      gap: 7px 16px;
+      margin-top: clamp(8px, 1.7vh, 14px);
+      font-size: clamp(.85rem, 2.6vw, 1rem);
       font-weight: 700;
     }
 
     .stat { white-space: nowrap; }
 
-    .restart {
+    .action {
       border: 0;
       border-radius: 999px;
-      padding: 9px 18px;
+      padding: 8px 15px;
       color: white;
       background: var(--green);
       font: inherit;
       cursor: pointer;
     }
 
-    .restart:hover { background: #236a47; }
-    .restart:focus-visible, .card:focus-visible { outline: 4px solid #e38a24; outline-offset: 3px; }
+    .action:hover { background: #236a47; }
+    .action:focus-visible, .card:focus-visible, .challenge-link:focus-visible { outline: 4px solid #e38a24; outline-offset: 3px; }
 
     .message {
-      min-height: 1.5em;
-      margin: 10px 0 0;
+      min-height: 1.4em;
+      margin: 8px 0 0;
       color: var(--green);
-      font-size: 0.9rem;
+      font-size: .9rem;
       font-weight: 800;
     }
 
-    @media (max-width: 420px) {
-      body { padding: 8px; }
-      .game { padding: 12px 10px; border-width: 3px; }
-      .board { gap: 7px; }
-      .card img { border-width: 2px; }
-      .toolbar { gap: 7px 12px; }
+    .challenge-link {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      color: white;
+      background: var(--green);
+      font-size: clamp(1rem, 4vw, 1.35rem);
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
+      animation: challenge-appear 500ms ease-out both;
+    }
+
+    .challenge-link:hover { background: #236a47; transform: scale(1.04); }
+
+    .board.is-complete .card {
+      pointer-events: none;
+      animation: card-exit 520ms ease-in both;
+      animation-delay: calc(var(--card-index) * 35ms);
+    }
+
+    .board[hidden], .challenge-link[hidden] { display: none; }
+
+    @keyframes card-exit {
+      to { opacity: 0; transform: scale(.35) rotate(12deg); }
+    }
+
+    @keyframes challenge-appear {
+      from { opacity: 0; transform: translateY(12px) scale(.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-height: 540px) {
+      :root { --board-width: min(100%, 480px, calc((100dvh - 130px) * .75)); }
+      .instructions { margin-bottom: 4px; }
+      .toolbar { margin-top: 5px; }
+      .message { margin-top: 3px; }
+      .action { padding: 6px 12px; }
+    }
+
+    @media (max-width: 360px) {
+      .game { padding-inline: 2px; }
+      .toolbar { gap: 6px 9px; }
+      .action { padding-inline: 10px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0ms !important; }
     }
   </style>
 </head>
 <body>
-  <main class="game">
+  <main class="game" id="game">
     <p class="instructions">Trova tutte le 6 coppie: gira due carte per turno!</p>
 
     <section class="board" id="board" aria-label="Tavolo di gioco, 3 colonne per 4 righe"></section>
 
-    <section class="toolbar" aria-label="Statistiche della partita">
+    <section class="toolbar" aria-label="Statistiche e comandi della partita">
       <span class="stat">Mosse: <span id="moves">0</span></span>
       <span class="stat">Coppie: <span id="pairs">0</span>/6</span>
-      <button class="restart" id="restart" type="button">Ricomincia</button>
+      <button class="action" id="restart" type="button">Ricomincia</button>
+      <button class="action" id="fullscreen" type="button">Schermo intero</button>
     </section>
 
     <p class="message" id="message" role="status" aria-live="polite"></p>
+    <a class="challenge-link" id="challenge" href="#" target="_blank" rel="noopener noreferrer" hidden>Se hai coraggio clicca QUI</a>
   </main>
 
   <script>
@@ -162,6 +203,8 @@
       const movesLabel = document.querySelector('#moves');
       const pairsLabel = document.querySelector('#pairs');
       const message = document.querySelector('#message');
+      const challenge = document.querySelector('#challenge');
+      const fullscreenButton = document.querySelector('#fullscreen');
       const backImage = '../../images/memory/RetroCarta.png';
       const pictures = Array.from({ length: 6 }, (_, index) =>
         `../../images/memory/Card${String(index + 1).padStart(2, '0')}.jpg`
@@ -171,6 +214,19 @@
       let locked = false;
       let moves = 0;
       let pairs = 0;
+      let round = 0;
+
+      // Legge l'indirizzo dal file, così il collegamento resta sincronizzato con url.txt.
+      fetch('./url.txt')
+        .then(response => {
+          if (!response.ok) throw new Error('Impossibile leggere url.txt');
+          return response.text();
+        })
+        .then(text => {
+          const url = text.split(/\r?\n/).map(line => line.trim()).find(line => /^https?:\/\//i.test(line));
+          if (url) challenge.href = url;
+        })
+        .catch(error => console.error(error));
 
       function shuffle(cards) {
         for (let i = cards.length - 1; i > 0; i--) {
@@ -184,6 +240,7 @@
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'card';
+        card.style.setProperty('--card-index', index);
         card.dataset.image = image;
         card.setAttribute('aria-label', `Carta ${index + 1}, coperta`);
         card.setAttribute('aria-pressed', 'false');
@@ -197,6 +254,7 @@
       }
 
       function startGame() {
+        round++;
         firstCard = null;
         locked = false;
         moves = 0;
@@ -204,8 +262,21 @@
         movesLabel.textContent = '0';
         pairsLabel.textContent = '0';
         message.textContent = '';
-        const deck = shuffle([...pictures, ...pictures]);
-        board.replaceChildren(...deck.map(makeCard));
+        challenge.hidden = true;
+        board.hidden = false;
+        board.classList.remove('is-complete');
+        board.replaceChildren(...shuffle([...pictures, ...pictures]).map(makeCard));
+      }
+
+      function finishGame() {
+        const completedRound = round;
+        message.textContent = `Complimenti! Hai trovato tutte le coppie in ${moves} mosse!`;
+        board.classList.add('is-complete');
+        window.setTimeout(() => {
+          if (completedRound !== round) return;
+          board.hidden = true;
+          if (challenge.href !== '#') challenge.hidden = false;
+        }, 700);
       }
 
       function reveal(card) {
@@ -232,7 +303,7 @@
           firstCard = null;
           pairs++;
           pairsLabel.textContent = String(pairs);
-          if (pairs === pictures.length) message.textContent = `Complimenti! Hai trovato tutte le coppie in ${moves} mosse!`;
+          if (pairs === pictures.length) finishGame();
         } else {
           locked = true;
           const previousCard = firstCard;
@@ -249,6 +320,25 @@
       }
 
       document.querySelector('#restart').addEventListener('click', startGame);
+
+      fullscreenButton.addEventListener('click', async () => {
+        try {
+          if (document.fullscreenElement) {
+            await document.exitFullscreen();
+          } else if (document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen();
+          } else {
+            message.textContent = 'Schermo intero non supportato da questo browser. Puoi comunque continuare a giocare.';
+          }
+        } catch {
+          message.textContent = 'Il browser non consente lo schermo intero. Puoi comunque continuare a giocare.';
+        }
+      });
+
+      document.addEventListener('fullscreenchange', () => {
+        fullscreenButton.textContent = document.fullscreenElement ? 'Esci da schermo intero' : 'Schermo intero';
+      });
+
       startGame();
     })();
   </script>
