@@ -24,7 +24,12 @@
       place-items: center;
       color: #17251b;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: transparent url("../../images/memory/Sfondo.png") center / contain fixed no-repeat;
+      background-color: transparent;
+      background-image: url("../../images/memory/Sfondo.png");
+      background-position: center;
+      background-size: contain;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
       overflow-x: hidden;
     }
 
@@ -158,7 +163,7 @@
     }
 
     .action:hover { background: #236a47; }
-    .action:focus-visible, .card:focus-visible, .challenge-link:focus-visible { outline: 4px solid #e38a24; outline-offset: 3px; }
+    .action:focus-visible, .card:focus-visible, .challenge-link:focus-visible, .playlist-link:focus-visible { outline: 4px solid #e38a24; outline-offset: 3px; }
 
     .message {
       min-height: 1.4em;
@@ -168,23 +173,40 @@
       font-weight: 800;
     }
 
-    .challenge-link {
+    .final-screen {
       position: fixed;
+      z-index: 5;
       inset: 0;
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 3vh, 26px);
       padding: 24px;
-      color: white;
       background: transparent;
+      text-align: center;
+    }
+
+    .challenge-link {
+      color: white;
       font-size: clamp(1.6rem, 7vw, 4rem);
       font-weight: 900;
-      text-align: center;
       text-decoration: none;
       text-shadow: 0 3px 8px #000, 0 0 18px #000;
-      animation: challenge-appear 600ms ease-out both;
+      animation: challenge-appear 600ms ease-out both, challenge-flash 1s ease-in-out 600ms infinite;
     }
 
     .challenge-link:hover { color: #ffe783; }
+
+    .playlist-link {
+      color: white;
+      font-size: clamp(.9rem, 3vw, 1.25rem);
+      font-weight: 600;
+      text-decoration: underline;
+      text-shadow: 0 2px 5px #000, 0 0 12px #000;
+    }
+
+    .playlist-link:hover { color: #ffe783; }
 
     .board.is-complete .card {
       pointer-events: none;
@@ -200,6 +222,7 @@
       padding: 0;
       display: grid;
       place-items: center;
+      background: transparent;
     }
 
     .game.is-finished .instructions,
@@ -213,6 +236,11 @@
     @keyframes challenge-appear {
       from { opacity: 0; transform: scale(.9); }
       to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes challenge-flash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .25; }
     }
 
     @keyframes start-pulse {
@@ -256,7 +284,10 @@
     </section>
 
     <p class="message" id="message" role="status" aria-live="polite"></p>
-    <a class="challenge-link" id="challenge" href="#" target="_blank" rel="noopener noreferrer" hidden>Se hai coraggio clicca QUI</a>
+    <section class="final-screen" id="finalScreen" aria-label="Collegamenti finali" hidden>
+      <a class="challenge-link" id="challenge" href="#" target="_blank" rel="noopener noreferrer">Se hai coraggio clicca QUI</a>
+      <a class="playlist-link" id="playlist" href="#" target="_blank" rel="noopener noreferrer">playlist anni precedenti</a>
+    </section>
   </main>
 
   <script>
@@ -267,7 +298,9 @@
       const board = document.querySelector('#board');
       const movesLabel = document.querySelector('#moves');
       const pairsLabel = document.querySelector('#pairs');
+      const finalScreen = document.querySelector('#finalScreen');
       const challenge = document.querySelector('#challenge');
+      const playlist = document.querySelector('#playlist');
       const backImage = '../../images/memory/RetroCarta.png';
       const pictures = Array.from({ length: 6 }, (_, index) =>
         `../../images/memory/Card${String(index + 1).padStart(2, '0')}.jpg`
@@ -279,16 +312,21 @@
       let pairs = 0;
       let round = 0;
 
-      fetch('./url.txt')
-        .then(response => {
-          if (!response.ok) throw new Error('Impossibile leggere url.txt');
-          return response.text();
-        })
-        .then(text => {
-          const url = text.split(/\r?\n/).map(line => line.trim()).find(line => /^https?:\/\//i.test(line));
-          if (url) challenge.href = url;
-        })
-        .catch(error => console.error(error));
+      function setLinkFromTextFile(file, link) {
+        fetch(file)
+          .then(response => {
+            if (!response.ok) throw new Error(`Impossibile leggere ${file}`);
+            return response.text();
+          })
+          .then(text => {
+            const url = text.match(/https?:\/\/[^\s"'<>]+/i)?.[0];
+            if (url) link.href = url;
+          })
+          .catch(error => console.error(error));
+      }
+
+      setLinkFromTextFile('./url.txt', challenge);
+      setLinkFromTextFile('./url_pl.txt', playlist);
 
       function shuffle(cards) {
         for (let i = cards.length - 1; i > 0; i--) {
@@ -324,7 +362,7 @@
         movesLabel.textContent = '0';
         pairsLabel.textContent = '0';
         game.classList.remove('is-finished');
-        challenge.hidden = true;
+        finalScreen.hidden = true;
         board.hidden = false;
         board.classList.remove('is-complete');
         board.replaceChildren(...shuffle([...pictures, ...pictures]).map(makeCard));
@@ -337,7 +375,7 @@
           if (completedRound !== round) return;
           board.hidden = true;
           game.classList.add('is-finished');
-          challenge.hidden = false;
+          finalScreen.hidden = false;
         }, 700);
       }
 
@@ -387,7 +425,6 @@
             await document.documentElement.requestFullscreen();
           }
         } catch (error) {
-          // Alcuni browser o contesti (per esempio iOS in-browser) non offrono la Fullscreen API.
           console.info('Schermo intero non disponibile; avvio il gioco nella finestra corrente.', error);
         }
         startScreen.hidden = true;
