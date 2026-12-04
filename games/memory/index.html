@@ -9,8 +9,7 @@
     :root {
       color-scheme: light;
       --green: #174a32;
-      --gold: #f5c64c;
-      --board-width: min(100%, 480px, calc((100dvh - 190px) * .75));
+      --board-width: min(100%, 480px, calc((100dvh - 170px) * .75));
     }
 
     * { box-sizing: border-box; }
@@ -25,14 +24,52 @@
       place-items: center;
       color: #17251b;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: #d7edce url("../../images/memory/Sfondo.png") center / contain fixed no-repeat;
+      background: transparent url("../../images/memory/Sfondo.png") center / contain fixed no-repeat;
       overflow-x: hidden;
     }
 
+    [hidden] { display: none !important; }
+
+    .start-screen {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: transparent;
+    }
+
+    .start-button {
+      min-width: min(86vw, 560px);
+      min-height: clamp(110px, 30vh, 220px);
+      padding: clamp(22px, 6vw, 48px);
+      border: 4px solid white;
+      border-radius: 30px;
+      color: white;
+      background: var(--green);
+      font: inherit;
+      font-size: clamp(2rem, 8vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgb(0 0 0 / 35%);
+      animation: start-pulse 1.5s ease-in-out infinite alternate;
+    }
+
+    .start-button:hover { background: #236a47; }
+    .start-button:focus-visible { outline: 5px solid #f5c64c; outline-offset: 5px; }
+
     .game {
       width: min(100%, 620px);
-      padding: clamp(6px, 1.5vh, 14px);
+      min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      padding: clamp(5px, 1.2vh, 12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      background: transparent;
     }
 
     .instructions {
@@ -40,6 +77,7 @@
       font-size: clamp(0.68rem, 2.5vw, 0.9rem);
       line-height: 1.2;
       white-space: nowrap;
+      text-shadow: 0 1px 3px white;
     }
 
     .board {
@@ -49,6 +87,7 @@
       width: var(--board-width);
       margin: 0 auto;
       perspective: 1000px;
+      background: transparent;
     }
 
     .card {
@@ -103,6 +142,7 @@
       margin-top: clamp(8px, 1.7vh, 14px);
       font-size: clamp(.85rem, 2.6vw, 1rem);
       font-weight: 700;
+      text-shadow: 0 1px 3px white;
     }
 
     .stat { white-space: nowrap; }
@@ -129,20 +169,22 @@
     }
 
     .challenge-link {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 12px 20px;
-      border-radius: 999px;
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
       color: white;
-      background: var(--green);
-      font-size: clamp(1rem, 4vw, 1.35rem);
-      font-weight: 800;
+      background: transparent;
+      font-size: clamp(1.6rem, 7vw, 4rem);
+      font-weight: 900;
+      text-align: center;
       text-decoration: none;
-      box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
-      animation: challenge-appear 500ms ease-out both;
+      text-shadow: 0 3px 8px #000, 0 0 18px #000;
+      animation: challenge-appear 600ms ease-out both;
     }
 
-    .challenge-link:hover { background: #236a47; transform: scale(1.04); }
+    .challenge-link:hover { color: #ffe783; }
 
     .board.is-complete .card {
       pointer-events: none;
@@ -150,19 +192,36 @@
       animation-delay: calc(var(--card-index) * 35ms);
     }
 
-    .board[hidden], .challenge-link[hidden] { display: none; }
+    .game.is-finished {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      min-height: 100dvh;
+      padding: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .game.is-finished .instructions,
+    .game.is-finished .toolbar,
+    .game.is-finished .message { display: none; }
 
     @keyframes card-exit {
       to { opacity: 0; transform: scale(.35) rotate(12deg); }
     }
 
     @keyframes challenge-appear {
-      from { opacity: 0; transform: translateY(12px) scale(.9); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: scale(.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes start-pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.035); }
     }
 
     @media (max-height: 540px) {
-      :root { --board-width: min(100%, 480px, calc((100dvh - 130px) * .75)); }
+      :root { --board-width: min(100%, 480px, calc((100dvh - 125px) * .75)); }
       .instructions { margin-bottom: 4px; }
       .toolbar { margin-top: 5px; }
       .message { margin-top: 3px; }
@@ -181,7 +240,11 @@
   </style>
 </head>
 <body>
-  <main class="game" id="game">
+  <section class="start-screen" id="startScreen" aria-label="Avvio del gioco">
+    <button class="start-button" id="startButton" type="button">Apri a schermo intero</button>
+  </section>
+
+  <main class="game" id="game" hidden>
     <p class="instructions">Trova tutte le 6 coppie: gira due carte per turno!</p>
 
     <section class="board" id="board" aria-label="Tavolo di gioco, 3 colonne per 4 righe"></section>
@@ -190,7 +253,6 @@
       <span class="stat">Mosse: <span id="moves">0</span></span>
       <span class="stat">Coppie: <span id="pairs">0</span>/6</span>
       <button class="action" id="restart" type="button">Ricomincia</button>
-      <button class="action" id="fullscreen" type="button">Schermo intero</button>
     </section>
 
     <p class="message" id="message" role="status" aria-live="polite"></p>
@@ -199,12 +261,13 @@
 
   <script>
     (() => {
+      const startScreen = document.querySelector('#startScreen');
+      const startButton = document.querySelector('#startButton');
+      const game = document.querySelector('#game');
       const board = document.querySelector('#board');
       const movesLabel = document.querySelector('#moves');
       const pairsLabel = document.querySelector('#pairs');
-      const message = document.querySelector('#message');
       const challenge = document.querySelector('#challenge');
-      const fullscreenButton = document.querySelector('#fullscreen');
       const backImage = '../../images/memory/RetroCarta.png';
       const pictures = Array.from({ length: 6 }, (_, index) =>
         `../../images/memory/Card${String(index + 1).padStart(2, '0')}.jpg`
@@ -216,7 +279,6 @@
       let pairs = 0;
       let round = 0;
 
-      // Legge l'indirizzo dal file, così il collegamento resta sincronizzato con url.txt.
       fetch('./url.txt')
         .then(response => {
           if (!response.ok) throw new Error('Impossibile leggere url.txt');
@@ -261,7 +323,7 @@
         pairs = 0;
         movesLabel.textContent = '0';
         pairsLabel.textContent = '0';
-        message.textContent = '';
+        game.classList.remove('is-finished');
         challenge.hidden = true;
         board.hidden = false;
         board.classList.remove('is-complete');
@@ -270,12 +332,12 @@
 
       function finishGame() {
         const completedRound = round;
-        message.textContent = `Complimenti! Hai trovato tutte le coppie in ${moves} mosse!`;
         board.classList.add('is-complete');
         window.setTimeout(() => {
           if (completedRound !== round) return;
           board.hidden = true;
-          if (challenge.href !== '#') challenge.hidden = false;
+          game.classList.add('is-finished');
+          challenge.hidden = false;
         }, 700);
       }
 
@@ -319,27 +381,21 @@
         }
       }
 
-      document.querySelector('#restart').addEventListener('click', startGame);
-
-      fullscreenButton.addEventListener('click', async () => {
+      startButton.addEventListener('click', async () => {
         try {
-          if (document.fullscreenElement) {
-            await document.exitFullscreen();
-          } else if (document.documentElement.requestFullscreen) {
+          if (document.documentElement.requestFullscreen) {
             await document.documentElement.requestFullscreen();
-          } else {
-            message.textContent = 'Schermo intero non supportato da questo browser. Puoi comunque continuare a giocare.';
           }
-        } catch {
-          message.textContent = 'Il browser non consente lo schermo intero. Puoi comunque continuare a giocare.';
+        } catch (error) {
+          // Alcuni browser o contesti (per esempio iOS in-browser) non offrono la Fullscreen API.
+          console.info('Schermo intero non disponibile; avvio il gioco nella finestra corrente.', error);
         }
+        startScreen.hidden = true;
+        game.hidden = false;
+        startGame();
       });
 
-      document.addEventListener('fullscreenchange', () => {
-        fullscreenButton.textContent = document.fullscreenElement ? 'Esci da schermo intero' : 'Schermo intero';
-      });
-
-      startGame();
+      document.querySelector('#restart').addEventListener('click', startGame);
     })();
   </script>
 </body>
