@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#174a32">
-  <title>Memory — Marcel's Burger</title>
+  <title>Memory</title>
   <style>
     :root {
       color-scheme: light;
       --green: #174a32;
       --cream: #fff8df;
       --gold: #f5c64c;
-      --card-ratio: 2 / 3;
+      --card-ratio: 1 / 1;
     }
 
     * { box-sizing: border-box; }
@@ -19,7 +19,7 @@
     body {
       min-height: 100vh;
       margin: 0;
-      padding: clamp(14px, 3vw, 32px);
+      padding: clamp(10px, 2.5vw, 24px);
       display: grid;
       place-items: center;
       color: #17251b;
@@ -28,8 +28,8 @@
     }
 
     .game {
-      width: min(100%, 660px);
-      padding: clamp(16px, 4vw, 30px);
+      width: min(100%, 620px);
+      padding: clamp(12px, 3vw, 24px);
       border: 4px solid var(--gold);
       border-radius: 24px;
       background: rgb(255 248 223 / 94%);
@@ -37,47 +37,12 @@
       text-align: center;
     }
 
-    .brand {
-      display: block;
-      width: min(190px, 48%);
-      max-height: 80px;
-      object-fit: contain;
-      margin: 0 auto 8px;
+    .instructions {
+      margin: 0 0 12px;
+      font-size: clamp(0.72rem, 2.5vw, 0.9rem);
+      line-height: 1.2;
+      white-space: nowrap;
     }
-
-    h1 {
-      margin: 4px 0 6px;
-      color: var(--green);
-      font-size: clamp(1.7rem, 5vw, 2.5rem);
-      line-height: 1.05;
-    }
-
-    .instructions { margin: 0 0 16px; }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px 20px;
-      margin-bottom: 18px;
-      font-weight: 700;
-    }
-
-    .stat { white-space: nowrap; }
-
-    .restart {
-      border: 0;
-      border-radius: 999px;
-      padding: 9px 18px;
-      color: white;
-      background: var(--green);
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .restart:hover { background: #236a47; }
-    .restart:focus-visible, .card:focus-visible { outline: 4px solid #e38a24; outline-offset: 3px; }
 
     .board {
       display: grid;
@@ -130,18 +95,45 @@
     .card.is-matched { cursor: default; }
     .card.is-matched img { border-color: #57a85f; }
 
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 14px;
+      font-weight: 700;
+    }
+
+    .stat { white-space: nowrap; }
+
+    .restart {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 18px;
+      color: white;
+      background: var(--green);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .restart:hover { background: #236a47; }
+    .restart:focus-visible, .card:focus-visible { outline: 4px solid #e38a24; outline-offset: 3px; }
+
     .message {
       min-height: 1.5em;
-      margin: 14px 0 0;
+      margin: 10px 0 0;
       color: var(--green);
+      font-size: 0.9rem;
       font-weight: 800;
     }
 
     @media (max-width: 420px) {
-      body { padding: 10px; }
-      .game { padding: 14px 12px; border-width: 3px; }
+      body { padding: 8px; }
+      .game { padding: 12px 10px; border-width: 3px; }
       .board { gap: 7px; }
       .card img { border-width: 2px; }
+      .toolbar { gap: 7px 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -151,9 +143,9 @@
 </head>
 <body>
   <main class="game">
-    <img class="brand" src="../../images/memory/marcelsburger.png" alt="Marcel's Burger">
-    <h1>Memory</h1>
     <p class="instructions">Trova tutte le 6 coppie: gira due carte per turno!</p>
+
+    <section class="board" id="board" aria-label="Tavolo di gioco, 3 colonne per 4 righe"></section>
 
     <section class="toolbar" aria-label="Statistiche della partita">
       <span class="stat">Mosse: <span id="moves">0</span></span>
@@ -161,7 +153,6 @@
       <button class="restart" id="restart" type="button">Ricomincia</button>
     </section>
 
-    <section class="board" id="board" aria-label="Tavolo di gioco, 3 colonne per 4 righe"></section>
     <p class="message" id="message" role="status" aria-live="polite"></p>
   </main>
 
