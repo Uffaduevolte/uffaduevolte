@@ -181,24 +181,27 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(14px, 3vh, 26px);
+      gap: 0;
       padding: 24px;
       background: transparent;
       text-align: center;
     }
 
     .challenge-link {
-      color: white;
-      font-size: clamp(1.6rem, 7vw, 4rem);
+      max-width: 96vw;
+      color: #ffd900;
+      font-size: clamp(3.2rem, 11vw, 8rem);
+      line-height: .96;
       font-weight: 900;
       text-decoration: none;
-      text-shadow: 0 3px 8px #000, 0 0 18px #000;
+      text-shadow: 0 4px 10px #000, 0 0 20px #000;
       animation: challenge-appear 600ms ease-out both, challenge-flash 1s ease-in-out 600ms infinite;
     }
 
-    .challenge-link:hover { color: #ffe783; }
+    .challenge-link:hover { color: #fff16a; }
 
     .playlist-link {
+      margin-top: clamp(48px, 10vh, 96px);
       color: white;
       font-size: clamp(.9rem, 3vw, 1.25rem);
       font-weight: 600;
@@ -254,6 +257,7 @@
       .toolbar { margin-top: 5px; }
       .message { margin-top: 3px; }
       .action { padding: 6px 12px; }
+      .playlist-link { margin-top: 36px; }
     }
 
     @media (max-width: 360px) {
@@ -268,6 +272,10 @@
   </style>
 </head>
 <body>
+  <audio id="soundtrack" src="../../Sounds/memory/Soundtrack.mp3" preload="auto" loop></audio>
+  <audio id="matchSound" src="../../Sounds/memory/Match.mp3" preload="auto"></audio>
+  <audio id="noMatchSound" src="../../Sounds/memory/NoMatch.mp3" preload="auto"></audio>
+
   <section class="start-screen" id="startScreen" aria-label="Avvio del gioco">
     <button class="start-button" id="startButton" type="button">Apri a schermo intero</button>
   </section>
@@ -301,6 +309,9 @@
       const finalScreen = document.querySelector('#finalScreen');
       const challenge = document.querySelector('#challenge');
       const playlist = document.querySelector('#playlist');
+      const soundtrack = document.querySelector('#soundtrack');
+      const matchSound = document.querySelector('#matchSound');
+      const noMatchSound = document.querySelector('#noMatchSound');
       const backImage = '../../images/memory/RetroCarta.png';
       const pictures = Array.from({ length: 6 }, (_, index) =>
         `../../images/memory/Card${String(index + 1).padStart(2, '0')}.jpg`
@@ -311,6 +322,25 @@
       let moves = 0;
       let pairs = 0;
       let round = 0;
+
+      soundtrack.volume = 0.35;
+      matchSound.volume = 0.85;
+      noMatchSound.volume = 0.85;
+
+      function playSound(audio) {
+        audio.currentTime = 0;
+        const playback = audio.play();
+        if (playback) playback.catch(() => {});
+      }
+
+      function startSoundtrack() {
+        playSound(soundtrack);
+      }
+
+      function stopSoundtrack() {
+        soundtrack.pause();
+        soundtrack.currentTime = 0;
+      }
 
       function setLinkFromTextFile(file, link) {
         fetch(file)
@@ -366,10 +396,12 @@
         board.hidden = false;
         board.classList.remove('is-complete');
         board.replaceChildren(...shuffle([...pictures, ...pictures]).map(makeCard));
+        startSoundtrack();
       }
 
       function finishGame() {
         const completedRound = round;
+        stopSoundtrack();
         board.classList.add('is-complete');
         window.setTimeout(() => {
           if (completedRound !== round) return;
@@ -403,8 +435,10 @@
           firstCard = null;
           pairs++;
           pairsLabel.textContent = String(pairs);
+          playSound(matchSound);
           if (pairs === pictures.length) finishGame();
         } else {
+          playSound(noMatchSound);
           locked = true;
           const previousCard = firstCard;
           firstCard = null;
@@ -420,6 +454,8 @@
       }
 
       startButton.addEventListener('click', async () => {
+        // Avvia la musica direttamente dal gesto dell'utente per rispettare le policy autoplay.
+        startSoundtrack();
         try {
           if (document.documentElement.requestFullscreen) {
             await document.documentElement.requestFullscreen();
