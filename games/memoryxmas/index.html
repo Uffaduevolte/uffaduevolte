@@ -6,327 +6,60 @@
   <meta name="theme-color" content="#102b24">
   <title>Memory di Natale - Due giocatori</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --gold: #ffd76a;
-      --cream: #fff8e7;
-      --red: #7d2632;
-    }
+    :root { color-scheme: dark; --gold: #ffd76a; --cream: #fff8e7; --red: #7d2632; }
     * { box-sizing: border-box; }
     html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
     body {
       color: var(--cream);
       background: radial-gradient(ellipse at center, #276244 0%, #123d2e 58%, #08231b 100%);
-      background-position: center;
-      background-size: cover;
+      background-position: center; background-size: cover;
       font-family: Arial, Helvetica, sans-serif;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
+      user-select: none; -webkit-user-select: none; touch-action: manipulation;
     }
     [hidden] { display: none !important; }
     button, select { font: inherit; }
     button { color: inherit; }
-    .app {
-      width: 100vw;
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding: 1.5vh 2vw;
-    }
-    .topbar {
-      height: 8vh;
-      min-height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    h1 {
-      margin: 0;
-      color: var(--gold);
-      font-size: clamp(22px, 3.2vw, 44px);
-      letter-spacing: .04em;
-      text-shadow: 0 3px 8px #000;
-    }
+    .app { width: 100vw; height: 100vh; display: flex; flex-direction: column; padding: 1.5vh 2vw; }
+    .topbar { height: 8vh; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    h1 { margin: 0; color: var(--gold); font-size: clamp(22px, 3.2vw, 44px); letter-spacing: .04em; text-shadow: 0 3px 8px #000; }
     .top-actions { display: flex; align-items: center; gap: 10px; }
-    .control, .start-button {
-      border: 2px solid rgba(255,255,255,.82);
-      border-radius: 12px;
-      background: #174b37;
-      padding: 10px 18px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 3px 8px #0005;
-    }
-    .control:hover, .start-button:hover, .control:focus, .start-button:focus, select:focus {
-      outline: 4px solid var(--gold);
-      outline-offset: 3px;
-    }
+    .control, .start-button { border: 2px solid rgba(255,255,255,.82); border-radius: 12px; background: #174b37; padding: 10px 18px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 8px #0005; }
+    .control:hover, .start-button:hover, .control:focus, .start-button:focus, select:focus { outline: 4px solid var(--gold); outline-offset: 3px; }
     .control { font-size: clamp(14px, 1.35vw, 20px); }
-    .setup {
-      position: fixed;
-      z-index: 20;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      background: #061b16b8;
-      padding: 24px;
-    }
-    .setup-panel {
-      width: min(680px, 90vw);
-      padding: clamp(24px, 4vw, 48px);
-      text-align: center;
-      border: 3px solid var(--gold);
-      border-radius: 24px;
-      background: #123d2ef2;
-      box-shadow: 0 12px 50px #0009;
-    }
-    .setup-panel h2 {
-      margin: 0 0 12px;
-      color: var(--gold);
-      font-size: clamp(28px, 4vw, 48px);
-    }
-    .setup-panel p {
-      margin: 8px 0 22px;
-      font-size: clamp(16px, 1.7vw, 22px);
-      line-height: 1.45;
-    }
-    .setup-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin: 18px 0 24px;
-      font-size: clamp(17px, 1.7vw, 22px);
-    }
-    select {
-      min-width: 120px;
-      padding: 10px 16px;
-      color: #17251b;
-      background: white;
-      border: 2px solid var(--gold);
-      border-radius: 10px;
-      font-size: 22px;
-      font-weight: 700;
-    }
-    .start-button {
-      min-width: 190px;
-      padding: 14px 28px;
-      color: white;
-      background: var(--red);
-      font-size: clamp(20px, 2vw, 28px);
-    }
+    .setup { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; background: #061b16b8; padding: 24px; }
+    .setup-panel { width: min(680px, 90vw); padding: clamp(24px, 4vw, 48px); text-align: center; border: 3px solid var(--gold); border-radius: 24px; background: #123d2ef2; box-shadow: 0 12px 50px #0009; }
+    .setup-panel h2 { margin: 0 0 12px; color: var(--gold); font-size: clamp(28px, 4vw, 48px); }
+    .setup-panel p { margin: 8px 0 22px; font-size: clamp(16px, 1.7vw, 22px); line-height: 1.45; }
+    .setup-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; margin: 18px 0 24px; font-size: clamp(17px, 1.7vw, 22px); }
+    select { min-width: 120px; padding: 10px 16px; color: #17251b; background: white; border: 2px solid var(--gold); border-radius: 10px; font-size: 22px; font-weight: 700; }
+    .start-button { min-width: 190px; padding: 14px 28px; color: white; background: var(--red); font-size: clamp(20px, 2vw, 28px); }
     .tip { opacity: .9; font-size: clamp(14px, 1.35vw, 18px) !important; }
-    .stage {
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: minmax(84px, 14vw) minmax(0, 1fr) minmax(84px, 14vw);
-      align-items: center;
-      gap: 1vw;
-    }
-    .player {
-      height: min(78vh, 760px);
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 12px 8px;
-      border: 2px solid #ffffff36;
-      border-radius: 18px;
-      background: #071b16a8;
-      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
-    }
-    .player.active {
-      border-color: var(--gold);
-      background: #16452fc9;
-      transform: scale(1.025);
-      box-shadow: 0 0 22px #ffd76a4d;
-    }
-    .player h2 {
-      margin: 0 0 4px;
-      font-size: clamp(16px, 1.8vw, 26px);
-      text-align: center;
-    }
-    .score {
-      margin: 2px 0 12px;
-      color: var(--gold);
-      font-size: clamp(30px, 4vw, 58px);
-      font-weight: 900;
-      line-height: 1;
-    }
-    .turn-label {
-      min-height: 1.2em;
-      margin: 0 0 8px;
-      color: var(--gold);
-      font-size: clamp(11px, 1.1vw, 15px);
-      font-weight: 700;
-      text-align: center;
-    }
-    .captured {
-      width: 100%;
-      overflow-y: auto;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-content: start;
-      gap: 6px;
-      padding: 2px;
-      scrollbar-width: thin;
-    }
-    .pair {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2px;
-      min-width: 0;
-    }
-    .pair img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      border: 1px solid #fff;
-      border-radius: 4px;
-      box-shadow: 0 2px 4px #0008;
-    }
-    .center-area {
-      width: 100%;
-      height: 100%;
-      min-width: 0;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: visible;
-    }
-    .status {
-      height: 5vh;
-      min-height: 28px;
-      margin: 0;
-      color: var(--gold);
-      font-weight: 700;
-      font-size: clamp(15px, 1.7vw, 23px);
-      text-align: center;
-      text-shadow: 0 2px 5px #000;
-    }
-    .board {
-      position: relative;
-      flex: 0 0 auto;
-      display: grid;
-      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-      grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
-      gap: clamp(3px, .55vw, 9px);
-      perspective: 1000px;
-      margin: 0 auto;
-      overflow: visible;
-    }
-    .card {
-      position: relative;
-      z-index: 1;
-      min-width: 0;
-      min-height: 0;
-      width: 100%;
-      height: 100%;
-      aspect-ratio: 1;
-      padding: 0;
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
-      cursor: pointer;
-      perspective: 800px;
-      -webkit-tap-highlight-color: transparent;
-      transform: scale(1);
-      transform-origin: center;
-      transition: transform 650ms cubic-bezier(.2,.8,.2,1);
-    }
+    .stage { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(84px, 14vw) minmax(0, 1fr) minmax(84px, 14vw); align-items: center; gap: 1vw; }
+    .player { height: min(78vh, 760px); min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 12px 8px; border: 2px solid #ffffff36; border-radius: 18px; background: #071b16a8; transition: transform 180ms ease, border-color 180ms ease, background 180ms ease; }
+    .player.active { border-color: var(--gold); background: #16452fc9; transform: scale(1.025); box-shadow: 0 0 22px #ffd76a4d; }
+    .player h2 { margin: 0 0 4px; font-size: clamp(16px, 1.8vw, 26px); text-align: center; }
+    .score { margin: 2px 0 12px; color: var(--gold); font-size: clamp(30px, 4vw, 58px); font-weight: 900; line-height: 1; }
+    .turn-label { min-height: 1.2em; margin: 0 0 8px; color: var(--gold); font-size: clamp(11px, 1.1vw, 15px); font-weight: 700; text-align: center; }
+    .captured { width: 100%; overflow-y: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 6px; padding: 2px; scrollbar-width: thin; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; min-width: 0; }
+    .pair img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid #fff; border-radius: 4px; box-shadow: 0 2px 4px #0008; }
+    .center-area { position: relative; z-index: 2; width: 100%; height: 100%; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: visible; }
+    .status { height: 5vh; min-height: 28px; margin: 0; color: var(--gold); font-weight: 700; font-size: clamp(15px, 1.7vw, 23px); text-align: center; text-shadow: 0 2px 5px #000; }
+    .board { position: relative; flex: 0 0 auto; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); gap: var(--card-gap, 6px); perspective: 1000px; margin: 0 auto; overflow: visible; }
+    .card { position: relative; z-index: 1; min-width: 0; min-height: 0; width: 100%; height: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; perspective: 800px; -webkit-tap-highlight-color: transparent; transform: translate(0, 0) scale(1); transform-origin: center; transition: transform 650ms cubic-bezier(.2,.8,.2,1); }
     .card:focus { outline: 4px solid var(--gold); outline-offset: 2px; }
-    .card.is-zoomed {
-      z-index: 10;
-      transform: scale(4);
-    }
-    .card-inner {
-      position: absolute;
-      inset: 0;
-      display: block;
-      border-radius: inherit;
-      transform-style: preserve-3d;
-      transition: transform 360ms ease;
-    }
+    .card.is-zoomed { z-index: 100; transform: translate(var(--zoom-x), var(--zoom-y)) scale(var(--zoom-scale)); filter: drop-shadow(0 10px 25px #000c); }
+    .card-inner { position: absolute; inset: 0; display: block; border-radius: inherit; transform-style: preserve-3d; transition: transform 360ms ease; }
     .card.is-up .card-inner { transform: rotateY(180deg); }
-    .card img {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border: 2px solid white;
-      border-radius: inherit;
-      box-shadow: 0 3px 7px #0008;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
+    .card img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border: 2px solid white; border-radius: inherit; box-shadow: 0 3px 7px #0008; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
     .card-back { transform: rotateY(0deg); }
     .card-front { transform: rotateY(180deg); }
     .card.is-gone { visibility: hidden; pointer-events: none; }
-    .footer {
-      height: 4vh;
-      min-height: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: clamp(11px, 1vw, 15px);
-      opacity: .9;
-      text-align: center;
-    }
-    .fly-card {
-      position: fixed;
-      z-index: 50;
-      margin: 0;
-      aspect-ratio: 1;
-      object-fit: cover;
-      border: 2px solid white;
-      border-radius: 7px;
-      box-shadow: 0 7px 18px #000b;
-      pointer-events: none;
-      transition: left 620ms cubic-bezier(.2,.8,.2,1),
-                  top 620ms cubic-bezier(.2,.8,.2,1),
-                  width 620ms cubic-bezier(.2,.8,.2,1),
-                  height 620ms cubic-bezier(.2,.8,.2,1),
-                  opacity 620ms ease;
-    }
-    .win-banner {
-      position: fixed;
-      z-index: 15;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: min(80vw, 720px);
-      padding: 26px;
-      border: 3px solid var(--gold);
-      border-radius: 20px;
-      background: #123d2ef2;
-      color: var(--gold);
-      font-size: clamp(28px, 5vw, 56px);
-      font-weight: 900;
-      text-align: center;
-      box-shadow: 0 12px 50px #000b;
-    }
-    @media (max-aspect-ratio: 4/3) {
-      .stage {
-        grid-template-columns: minmax(72px, 15vw) minmax(0, 1fr) minmax(72px, 15vw);
-        gap: .6vw;
-      }
-      .player { padding-inline: 4px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-      }
-    }
+    .footer { height: 4vh; min-height: 22px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: clamp(11px, 1vw, 15px); opacity: .9; text-align: center; }
+    .fly-card { position: fixed; z-index: 110; margin: 0; aspect-ratio: 1; object-fit: cover; border: 2px solid white; border-radius: 7px; box-shadow: 0 7px 18px #000b; pointer-events: none; transition: left 620ms cubic-bezier(.2,.8,.2,1), top 620ms cubic-bezier(.2,.8,.2,1), width 620ms cubic-bezier(.2,.8,.2,1), height 620ms cubic-bezier(.2,.8,.2,1), opacity 620ms ease; }
+    .win-banner { position: fixed; z-index: 15; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(80vw, 720px); padding: 26px; border: 3px solid var(--gold); border-radius: 20px; background: #123d2ef2; color: var(--gold); font-size: clamp(28px, 5vw, 56px); font-weight: 900; text-align: center; box-shadow: 0 12px 50px #000b; }
+    @media (max-aspect-ratio: 4/3) { .stage { grid-template-columns: minmax(72px, 15vw) minmax(0, 1fr) minmax(72px, 15vw); gap: .6vw; } .player { padding-inline: 4px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
   </style>
 </head>
 <body>
@@ -338,28 +71,20 @@
         <button class="control" id="changeSize" type="button">Dimensione</button>
       </div>
     </header>
-
     <section class="stage" aria-label="Tavolo di gioco">
       <aside class="player" id="leftPlayer">
-        <h2>Giocatore sinistro</h2>
-        <div class="score" id="leftScore">0</div>
-        <p class="turn-label" id="leftTurn"></p>
+        <h2>Giocatore sinistro</h2><div class="score" id="leftScore">0</div><p class="turn-label" id="leftTurn"></p>
         <div class="captured" id="leftCaptured" aria-label="Coppie del giocatore sinistro"></div>
       </aside>
-
       <section class="center-area">
         <p class="status" id="status" role="status" aria-live="polite">Scegli una carta per iniziare</p>
         <div class="board" id="board" aria-label="Carte del memory"></div>
       </section>
-
       <aside class="player" id="rightPlayer">
-        <h2>Giocatore destro</h2>
-        <div class="score" id="rightScore">0</div>
-        <p class="turn-label" id="rightTurn"></p>
+        <h2>Giocatore destro</h2><div class="score" id="rightScore">0</div><p class="turn-label" id="rightTurn"></p>
         <div class="captured" id="rightCaptured" aria-label="Coppie del giocatore destro"></div>
       </aside>
     </section>
-
     <footer class="footer">Telecomando: frecce per muovere · OK per girare una carta · BACK per scegliere una nuova partita</footer>
   </main>
 
@@ -367,55 +92,30 @@
     <div class="setup-panel">
       <h2>Memory di Natale</h2>
       <p>Una partita per due giocatori sul divano.<br>Il giocatore sinistro e quello destro giocano a turno.</p>
-      <div class="setup-row">
-        <label for="cardCount">Numero di carte (pari):</label>
+      <div class="setup-row"><label for="cardCount">Numero di carte (pari):</label>
         <select id="cardCount" aria-label="Numero di carte">
-          <option value="4">4 carte</option>
-          <option value="6">6 carte</option>
-          <option value="8">8 carte</option>
-          <option value="10">10 carte</option>
-          <option value="12">12 carte</option>
-          <option value="14">14 carte</option>
-          <option value="16" selected>16 carte</option>
-          <option value="18">18 carte</option>
-          <option value="20">20 carte</option>
-          <option value="22">22 carte</option>
-          <option value="24">24 carte</option>
-          <option value="26">26 carte</option>
-          <option value="28">28 carte</option>
-          <option value="30">30 carte</option>
-          <option value="32">32 carte</option>
-          <option value="34">34 carte</option>
-          <option value="36">36 carte</option>
-          <option value="38">38 carte</option>
-          <option value="40">40 carte</option>
-          <option value="42">42 carte</option>
-          <option value="44">44 carte</option>
-          <option value="46">46 carte</option>
-          <option value="48">48 carte</option>
-          <option value="50">50 carte</option>
-          <option value="52">52 carte</option>
-          <option value="54">54 carte</option>
-          <option value="56">56 carte</option>
-          <option value="58">58 carte</option>
-          <option value="60">60 carte</option>
-          <option value="62">62 carte</option>
-          <option value="64">64 carte</option>
+          <option value="4">4 carte</option><option value="6">6 carte</option><option value="8">8 carte</option><option value="10">10 carte</option>
+          <option value="12">12 carte</option><option value="14">14 carte</option><option value="16" selected>16 carte</option><option value="18">18 carte</option>
+          <option value="20">20 carte</option><option value="22">22 carte</option><option value="24">24 carte</option><option value="26">26 carte</option>
+          <option value="28">28 carte</option><option value="30">30 carte</option><option value="32">32 carte</option><option value="34">34 carte</option>
+          <option value="36">36 carte</option><option value="38">38 carte</option><option value="40">40 carte</option><option value="42">42 carte</option>
+          <option value="44">44 carte</option><option value="46">46 carte</option><option value="48">48 carte</option><option value="50">50 carte</option>
+          <option value="52">52 carte</option><option value="54">54 carte</option><option value="56">56 carte</option><option value="58">58 carte</option>
+          <option value="60">60 carte</option><option value="62">62 carte</option><option value="64">64 carte</option>
         </select>
       </div>
       <button class="start-button" id="startGame" type="button">Inizia partita</button>
       <p class="tip">Un match mantiene il turno. Se le carte non coincidono, passa il turno all'avversario.</p>
     </div>
   </section>
-
   <div class="win-banner" id="winner" hidden></div>
 
   <script>
     (function () {
       'use strict';
-
       var ASSET_DIR = '../../images/memoryxmas/';
-      var CARD_COUNT_AVAILABLE = 32;
+      var SOUND_DIR = '../../Sounds/memoryxmas/';
+      var AVAILABLE_CARDS = 32;
       var board = document.getElementById('board');
       var centerArea = document.querySelector('.center-area');
       var setup = document.getElementById('setup');
@@ -431,6 +131,9 @@
       var leftTurn = document.getElementById('leftTurn');
       var rightTurn = document.getElementById('rightTurn');
       var backSrc = ASSET_DIR + 'RetroCarta.png';
+      var soundtrack = new Audio(SOUND_DIR + 'soundtrack.mp3');
+      var goodSound = new Audio(SOUND_DIR + 'good.mp3');
+      var badSound = new Audio(SOUND_DIR + 'bad.mp3');
       var activePlayer = 0;
       var firstCard = null;
       var locked = false;
@@ -439,43 +142,33 @@
       var roundNumber = 0;
       var cardsInGame = 16;
 
-      function svgData(svg) {
-        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-      }
+      soundtrack.loop = true;
+      soundtrack.volume = 0.35;
+      goodSound.preload = 'auto';
+      badSound.preload = 'auto';
 
+      function playSound(audio) {
+        audio.currentTime = 0;
+        var playback = audio.play();
+        if (playback && playback.catch) playback.catch(function () {});
+      }
+      function startSoundtrack() {
+        var playback = soundtrack.play();
+        if (playback && playback.catch) playback.catch(function () {});
+      }
+      function svgData(svg) { return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg); }
       function fallbackCard(number) {
         var colors = ['#b52e35', '#176747', '#d59b24', '#315a9a', '#8e3b83', '#378a91'];
         var color = colors[(number - 1) % colors.length];
-        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">' +
-          '<rect width="300" height="300" rx="24" fill="' + color + '"/>' +
-          '<rect x="12" y="12" width="276" height="276" rx="18" fill="none" stroke="#fff8e7" stroke-width="8"/>' +
-          '<text x="150" y="178" text-anchor="middle" font-size="110" fill="#fff8e7">🎄</text>' +
-          '</svg>';
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><rect width="300" height="300" rx="24" fill="' + color + '"/><rect x="12" y="12" width="276" height="276" rx="18" fill="none" stroke="#fff8e7" stroke-width="8"/><text x="150" y="190" text-anchor="middle" font-size="120" fill="#fff8e7">🎄</text></svg>';
         return svgData(svg);
       }
-
-      var fallbackBack = svgData(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">' +
-        '<rect width="300" height="300" rx="24" fill="#174b37"/>' +
-        '<rect x="12" y="12" width="276" height="276" rx="18" fill="none" stroke="#ffd76a" stroke-width="8"/>' +
-        '<text x="150" y="190" text-anchor="middle" font-size="130" fill="#ffd76a">🎄</text>' +
-        '</svg>'
-      );
-
-      function useFallback(img, value) {
-        img.onerror = null;
-        img.src = value;
-      }
-
+      var fallbackBack = svgData('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><rect width="300" height="300" rx="24" fill="#174b37"/><rect x="12" y="12" width="276" height="276" rx="18" fill="none" stroke="#ffd76a" stroke-width="8"/><text x="150" y="190" text-anchor="middle" font-size="130" fill="#ffd76a">🎄</text></svg>');
+      function useFallback(img, value) { img.onerror = null; img.src = value; }
       function setBackground() {
         var test = new Image();
-        test.onload = function () {
-          document.body.style.backgroundImage = 'url("' + ASSET_DIR + 'Sfondo.png")';
-        };
-        test.onerror = function () {
-          document.body.style.backgroundImage =
-            'radial-gradient(ellipse at center, #276244 0%, #123d2e 58%, #08231b 100%)';
-        };
+        test.onload = function () { document.body.style.backgroundImage = 'url("' + ASSET_DIR + 'Sfondo.png")'; };
+        test.onerror = function () { document.body.style.backgroundImage = 'radial-gradient(ellipse at center, #276244 0%, #123d2e 58%, #08231b 100%)'; };
         test.src = ASSET_DIR + 'Sfondo.png';
       }
       setBackground();
@@ -485,305 +178,203 @@
         rightPanel.className = 'player' + (activePlayer === 1 ? ' active' : '');
         leftTurn.textContent = activePlayer === 0 ? 'TOCCA A TE' : '';
         rightTurn.textContent = activePlayer === 1 ? 'TOCCA A TE' : '';
-        status.textContent = 'Turno del giocatore ' +
-          (activePlayer === 0 ? 'sinistro' : 'destro') + ' — scegli una carta';
+        status.textContent = 'Turno del giocatore ' + (activePlayer === 0 ? 'sinistro' : 'destro') + ' — scegli una carta';
       }
-
       function shuffled(items) {
         for (var i = items.length - 1; i > 0; i--) {
           var j = Math.floor(Math.random() * (i + 1));
-          var tmp = items[i];
-          items[i] = items[j];
-          items[j] = tmp;
+          var tmp = items[i]; items[i] = items[j]; items[j] = tmp;
         }
         return items;
       }
-
-      function cardImagePath(number) {
-        return ASSET_DIR + 'Card' + ('0' + number).slice(-2) + '.jpg';
-      }
-
+      function cardImagePath(number) { return ASSET_DIR + 'Card' + ('0' + number).slice(-2) + '.jpg'; }
       function buildCard(cardNumber, index) {
         var button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'card';
+        button.type = 'button'; button.className = 'card';
         button.setAttribute('aria-label', 'Carta coperta ' + (index + 1));
         button.setAttribute('aria-pressed', 'false');
         button.setAttribute('data-card', String(cardNumber));
-
-        var inner = document.createElement('span');
-        inner.className = 'card-inner';
-
-        var back = document.createElement('img');
-        back.className = 'card-back';
-        back.alt = '';
-        back.draggable = false;
-        back.onerror = function () { useFallback(back, fallbackBack); };
-        back.src = backSrc;
-
-        var front = document.createElement('img');
-        front.className = 'card-front';
-        front.alt = 'Figura ' + cardNumber;
-        front.draggable = false;
-        front.onerror = (function (img, number) {
-          return function () { useFallback(img, fallbackCard(number)); };
-        })(front, cardNumber);
+        var inner = document.createElement('span'); inner.className = 'card-inner';
+        var back = document.createElement('img'); back.className = 'card-back'; back.alt = ''; back.draggable = false;
+        back.onerror = function () { useFallback(back, fallbackBack); }; back.src = backSrc;
+        var front = document.createElement('img'); front.className = 'card-front'; front.alt = 'Figura ' + cardNumber; front.draggable = false;
+        front.onerror = (function (img, number) { return function () { useFallback(img, fallbackCard(number)); }; })(front, cardNumber);
         front.src = cardImagePath(cardNumber);
-
-        inner.appendChild(back);
-        inner.appendChild(front);
-        button.appendChild(inner);
+        inner.appendChild(back); inner.appendChild(front); button.appendChild(inner);
         button.addEventListener('click', function () { reveal(button); });
         return button;
       }
-
       function layoutBoard(count) {
         var cols = Math.ceil(Math.sqrt(count * 1.5));
         var rows = Math.ceil(count / cols);
+        var gap = Math.max(3, Math.min(9, window.innerWidth * 0.0055));
         board.style.setProperty('--cols', cols);
         board.style.setProperty('--rows', rows);
+        board.style.setProperty('--card-gap', gap + 'px');
         board.setAttribute('aria-label', count + ' carte, ' + cols + ' colonne e ' + rows + ' righe');
-
         requestAnimationFrame(function () {
-          var gap = Math.max(3, Math.min(9, window.innerWidth * 0.0055));
           var availableWidth = centerArea.clientWidth;
           var availableHeight = centerArea.clientHeight - status.offsetHeight;
-          var cardSize = Math.floor(Math.min(
-            (availableWidth - (cols - 1) * gap) / cols,
-            (availableHeight - (rows - 1) * gap) / rows
-          ));
-          cardSize = Math.max(1, cardSize);
-          board.style.width = (cols * cardSize + (cols - 1) * gap) + 'px';
-          board.style.height = (rows * cardSize + (rows - 1) * gap) + 'px';
+          var size = Math.floor(Math.min((availableWidth - (cols - 1) * gap) / cols, (availableHeight - (rows - 1) * gap) / rows));
+          size = Math.max(1, size);
+          board.style.width = (cols * size + (cols - 1) * gap) + 'px';
+          board.style.height = (rows * size + (rows - 1) * gap) + 'px';
         });
       }
-
       function randomCardNumbers(pairCount) {
         var available = [];
-        for (var n = 1; n <= CARD_COUNT_AVAILABLE; n++) available.push(n);
+        for (var n = 1; n <= AVAILABLE_CARDS; n++) available.push(n);
         shuffled(available);
-        var selected = available.slice(0, pairCount);
-        var cards = [];
-        for (var i = 0; i < selected.length; i++) cards.push(selected[i], selected[i]);
-        return shuffled(cards);
+        var numbers = [];
+        for (var i = 0; i < pairCount; i++) numbers.push(available[i], available[i]);
+        return shuffled(numbers);
       }
-
       function newGame(count) {
         roundNumber++;
         cardsInGame = count || parseInt(countSelect.value, 10) || 16;
         cardsInGame = Math.max(4, Math.min(64, cardsInGame));
-        if (cardsInGame % 2 !== 0) cardsInGame--;
+        if (cardsInGame % 2) cardsInGame--;
         totalPairs = cardsInGame / 2;
-        scores = [0, 0];
-        activePlayer = 0;
-        firstCard = null;
-        locked = false;
-        leftScore.textContent = '0';
-        rightScore.textContent = '0';
-        leftCaptured.innerHTML = '';
-        rightCaptured.innerHTML = '';
-        winner.hidden = true;
-
+        scores = [0, 0]; activePlayer = 0; firstCard = null; locked = false;
+        leftScore.textContent = '0'; rightScore.textContent = '0';
+        leftCaptured.innerHTML = ''; rightCaptured.innerHTML = ''; winner.hidden = true;
         var numbers = randomCardNumbers(totalPairs);
-        layoutBoard(cardsInGame);
         var elements = [];
-        for (var i = 0; i < numbers.length; i++) {
-          elements.push(buildCard(numbers[i], i));
-        }
+        for (var i = 0; i < numbers.length; i++) elements.push(buildCard(numbers[i], i));
         board.innerHTML = '';
         for (var k = 0; k < elements.length; k++) board.appendChild(elements[k]);
-
         setup.hidden = true;
         updateTurn();
-        var firstButton = board.querySelector('button');
-        if (firstButton) firstButton.focus();
         layoutBoard(cardsInGame);
+        var firstButton = board.querySelector('button'); if (firstButton) firstButton.focus();
+        startSoundtrack();
       }
-
+      function zoomCardToScreenCenter(card) {
+        var rect = card.getBoundingClientRect();
+        var centerX = rect.left + rect.width / 2;
+        var centerY = rect.top + rect.height / 2;
+        var scale = Math.min(4, (window.innerWidth - 24) / rect.width, (window.innerHeight - 24) / rect.height);
+        card.style.setProperty('--zoom-x', (window.innerWidth / 2 - centerX) + 'px');
+        card.style.setProperty('--zoom-y', (window.innerHeight / 2 - centerY) + 'px');
+        card.style.setProperty('--zoom-scale', String(Math.max(1, scale)));
+        card.className += ' is-zoomed';
+        window.setTimeout(function () {
+          if (card.parentNode && card.className.indexOf('is-zoomed') >= 0) card.className = card.className.replace(' is-zoomed', '');
+        }, 950);
+      }
       function reveal(card) {
-        if (locked || card.className.indexOf('is-up') >= 0 ||
-            card.className.indexOf('is-gone') >= 0) return;
-
-        card.className += ' is-up is-zoomed';
+        if (locked || card.className.indexOf('is-up') >= 0 || card.className.indexOf('is-gone') >= 0) return;
+        card.className += ' is-up';
         card.setAttribute('aria-pressed', 'true');
         card.setAttribute('aria-label', 'Carta scoperta');
-
-        window.setTimeout(function () {
-          if (card.parentNode && card.className.indexOf('is-zoomed') >= 0) {
-            card.className = card.className.replace(' is-zoomed', '');
-          }
-        }, 850);
-
-        if (!firstCard) {
-          firstCard = card;
-          status.textContent = 'Scegli la seconda carta';
-          return;
-        }
-
-        var first = firstCard;
-        var second = card;
-        firstCard = null;
-        locked = true;
+        zoomCardToScreenCenter(card);
+        if (!firstCard) { firstCard = card; status.textContent = 'Scegli la seconda carta'; return; }
+        var first = firstCard; var second = card; firstCard = null; locked = true;
         var currentRound = roundNumber;
-
-        if (first.getAttribute('data-card') === second.getAttribute('data-card')) {
+        var isMatch = first.getAttribute('data-card') === second.getAttribute('data-card');
+        if (isMatch) {
           scores[activePlayer]++;
-          if (activePlayer === 0) leftScore.textContent = String(scores[0]);
-          else rightScore.textContent = String(scores[1]);
-          status.textContent = 'Coppia trovata! Il turno resta al giocatore ' +
-            (activePlayer === 0 ? 'sinistro' : 'destro');
-          collectMatch(first, second, activePlayer);
-
+          if (activePlayer === 0) leftScore.textContent = String(scores[0]); else rightScore.textContent = String(scores[1]);
+          status.textContent = 'Coppia trovata! Il turno resta al giocatore ' + (activePlayer === 0 ? 'sinistro' : 'destro');
+          playSound(goodSound);
           window.setTimeout(function () {
             if (currentRound !== roundNumber) return;
-            if (scores[0] + scores[1] >= totalPairs) finishGame();
-            locked = false;
-            if (!winner.hidden) return;
-            updateTurn();
-          }, 1250);
+            collectMatch(first, second, activePlayer);
+            window.setTimeout(function () {
+              if (currentRound !== roundNumber) return;
+              if (scores[0] + scores[1] >= totalPairs) finishGame();
+              locked = false;
+              if (!winner.hidden) return;
+              updateTurn();
+            }, 680);
+          }, 950);
         } else {
           status.textContent = 'Non è una coppia: passa il turno';
+          playSound(badSound);
           window.setTimeout(function () {
             if (currentRound !== roundNumber) return;
             first.className = first.className.replace(' is-up', '').replace(' is-zoomed', '');
             second.className = second.className.replace(' is-up', '').replace(' is-zoomed', '');
-            first.setAttribute('aria-pressed', 'false');
-            second.setAttribute('aria-pressed', 'false');
-            first.setAttribute('aria-label', 'Carta coperta');
-            second.setAttribute('aria-label', 'Carta coperta');
+            first.setAttribute('aria-pressed', 'false'); second.setAttribute('aria-pressed', 'false');
+            first.setAttribute('aria-label', 'Carta coperta'); second.setAttribute('aria-label', 'Carta coperta');
             activePlayer = activePlayer === 0 ? 1 : 0;
-            locked = false;
-            updateTurn();
-          }, 1500);
+            locked = false; updateTurn();
+          }, 1650);
         }
       }
-
       function collectMatch(first, second, player) {
         var destination = player === 0 ? leftCaptured : rightCaptured;
-        var pair = document.createElement('div');
-        pair.className = 'pair';
+        var pair = document.createElement('div'); pair.className = 'pair';
         var targets = [];
         var number = parseInt(first.getAttribute('data-card'), 10);
-
         for (var i = 0; i < 2; i++) {
-          var target = document.createElement('img');
-          target.alt = 'Carta della coppia';
-          target.draggable = false;
+          var target = document.createElement('img'); target.alt = 'Carta della coppia'; target.draggable = false;
           target.src = cardImagePath(number);
-          target.onerror = (function (img, cardNumber) {
-            return function () { useFallback(img, fallbackCard(cardNumber)); };
-          })(target, number);
-          target.style.opacity = '0';
-          pair.appendChild(target);
-          targets.push(target);
+          target.onerror = (function (img, cardNumber) { return function () { useFallback(img, fallbackCard(cardNumber)); }; })(target, number);
+          target.style.opacity = '0'; pair.appendChild(target); targets.push(target);
         }
-
         destination.appendChild(pair);
         var originals = [first, second];
-
         for (var c = 0; c < originals.length; c++) {
           var source = originals[c].querySelector('.card-front');
-          var from = source.getBoundingClientRect();
-          var fly = document.createElement('img');
-          fly.className = 'fly-card';
-          fly.src = source.src;
-          fly.style.left = from.left + 'px';
-          fly.style.top = from.top + 'px';
-          fly.style.width = from.width + 'px';
-          fly.style.height = from.height + 'px';
+          var from = originals[c].getBoundingClientRect();
+          var fly = document.createElement('img'); fly.className = 'fly-card'; fly.src = source.src;
+          fly.style.left = from.left + 'px'; fly.style.top = from.top + 'px';
+          fly.style.width = from.width + 'px'; fly.style.height = from.height + 'px';
           document.body.appendChild(fly);
-
           (function (moving, destinationImage, card) {
             window.setTimeout(function () {
               var rect = destinationImage.getBoundingClientRect();
-              moving.style.left = rect.left + 'px';
-              moving.style.top = rect.top + 'px';
-              moving.style.width = rect.width + 'px';
-              moving.style.height = rect.height + 'px';
-              moving.style.opacity = '.35';
+              moving.style.left = rect.left + 'px'; moving.style.top = rect.top + 'px';
+              moving.style.width = rect.width + 'px'; moving.style.height = rect.height + 'px'; moving.style.opacity = '.35';
               window.setTimeout(function () {
                 if (moving.parentNode) moving.parentNode.removeChild(moving);
-                destinationImage.style.opacity = '1';
-                card.className += ' is-gone';
+                destinationImage.style.opacity = '1'; card.className += ' is-gone';
               }, 650);
             }, 20);
           })(fly, targets[c], originals[c]);
         }
       }
-
       function finishGame() {
         locked = true;
         if (scores[0] > scores[1]) winner.textContent = '🏆 Vince il giocatore sinistro!';
         else if (scores[1] > scores[0]) winner.textContent = '🏆 Vince il giocatore destro!';
         else winner.textContent = '🤝 Pareggio!';
         winner.hidden = false;
-
         var finishedRound = roundNumber;
         window.setTimeout(function () {
           if (finishedRound !== roundNumber) return;
-          winner.hidden = true;
-          setup.hidden = false;
-          countSelect.value = String(cardsInGame);
-          document.getElementById('startGame').focus();
+          winner.hidden = true; setup.hidden = false;
+          countSelect.value = String(cardsInGame); document.getElementById('startGame').focus();
         }, 2600);
       }
-
       function showSetup() {
-        roundNumber++;
-        locked = true;
-        winner.hidden = true;
-        setup.hidden = false;
-        countSelect.value = String(cardsInGame);
-        document.getElementById('startGame').focus();
+        roundNumber++; locked = true; winner.hidden = true; setup.hidden = false;
+        countSelect.value = String(cardsInGame); document.getElementById('startGame').focus();
       }
-
-      document.getElementById('startGame').addEventListener('click', function () {
-        newGame(parseInt(countSelect.value, 10));
-      });
-      document.getElementById('newGame').addEventListener('click', function () {
-        newGame(parseInt(countSelect.value, 10));
-      });
+      document.getElementById('startGame').addEventListener('click', function () { newGame(parseInt(countSelect.value, 10)); });
+      document.getElementById('newGame').addEventListener('click', function () { newGame(parseInt(countSelect.value, 10)); });
       document.getElementById('changeSize').addEventListener('click', showSetup);
-      window.addEventListener('resize', function () {
-        if (setup.hidden && board.children.length) layoutBoard(cardsInGame);
-      });
-
+      window.addEventListener('resize', function () { if (setup.hidden && board.children.length) layoutBoard(cardsInGame); });
       function focusedCardIndex() {
         var active = document.activeElement;
-        if (!active || typeof active.className !== 'string' ||
-            active.className.indexOf('card') < 0) return -1;
+        if (!active || typeof active.className !== 'string' || active.className.indexOf('card') < 0) return -1;
         var cards = board.querySelectorAll('.card');
-        for (var i = 0; i < cards.length; i++) {
-          if (cards[i] === active) return i;
-        }
+        for (var i = 0; i < cards.length; i++) if (cards[i] === active) return i;
         return -1;
       }
-
       document.addEventListener('keydown', function (event) {
         var key = event.keyCode || event.which;
-        if (key === 461 || key === 27 || key === 8) {
-          event.preventDefault();
-          showSetup();
-          return;
-        }
-
+        if (key === 461 || key === 27 || key === 8) { event.preventDefault(); showSetup(); return; }
         if (setup.hidden && (key === 37 || key === 38 || key === 39 || key === 40)) {
-          var index = focusedCardIndex();
-          if (index < 0) return;
+          var index = focusedCardIndex(); if (index < 0) return;
           var cols = parseInt(board.style.getPropertyValue('--cols'), 10) || 1;
-          var row = Math.floor(index / cols);
-          var col = index % cols;
-          var next = index;
-
+          var row = Math.floor(index / cols); var col = index % cols; var next = index;
           if (key === 37 && col > 0) next--;
           if (key === 39 && col < cols - 1 && index + 1 < board.children.length) next++;
           if (key === 38 && row > 0) next -= cols;
           if (key === 40 && index + cols < board.children.length) next += cols;
-
-          if (next !== index && board.children[next]) {
-            event.preventDefault();
-            board.children[next].focus();
-          }
+          if (next !== index && board.children[next]) { event.preventDefault(); board.children[next].focus(); }
         }
       });
     })();
