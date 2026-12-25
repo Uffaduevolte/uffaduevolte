@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07101f">
+  <meta name="description" content="DUEL! ARENA: il game show per sfidare due squadre.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>DUEL! ARENA — La sfida delle due squadre</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a class="brand" href="#" id="home-brand" aria-label="DUEL Arena, inizio">
+      <span class="brand-mark">D<span>!</span></span><span class="brand-copy">DUEL<span>ARENA</span></span>
+    </a>
+    <div class="top-status" id="top-status">IL GAME SHOW DELLE DUE SQUADRE</div>
+    <div class="top-actions">
+      <button class="icon-button" id="sound-toggle" type="button" aria-label="Attiva o disattiva audio">♫</button>
+      <button class="icon-button" id="restart-button" type="button" aria-label="Ricomincia la partita" title="Ricomincia la partita">↻</button>
+    </div>
+  </header>
+
+  <main id="app" class="app-shell" aria-live="polite"></main>
+
+  <footer class="footer"><span>DUEL! ARENA</span><span>LA SFIDA DELLE DUE SQUADRE</span><span>▲ ▼ ◀ ▶ &nbsp; ENTER &nbsp; BACK</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="assertive"></div>
+  <script src="game.js"></script>
+</body>
+</html>
